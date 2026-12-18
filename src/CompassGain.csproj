@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms><EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>CompassGain</AssemblyName><Version>0.5.0</Version>
+    <Company>Compass Gain</Company><Product>Compass Gain</Product><DebugType>none</DebugType>
+  </PropertyGroup>
+</Project>

@@ -1,7 +1,1 @@
-# Notices
-
-Compass Gain and Signal Yard are independent work. They are not affiliated with, sponsored by, or endorsed by Corsair, Aimlabs, Raw Accel or any mouse manufacturer. None of their software, game assets, firmware or models are included. Their names appear only for compatibility and research context.
-
-Arena illustrations, interface and target shapes are built in local HTML, CSS and canvas code. System fonts are used but not bundled. The source package does not contain external runtime libraries, binaries, analytics or remote services. Archived Windows source uses its stated platform tooling.
-
-AI assisted the research, design, implementation and tests.
+Compass Gain is independent of Microsoft, Corsair and Aimlabs. No Corsair/Aimlabs binaries, firmware, artwork or telemetry are included. Arena artwork and interface are drawn by the app. System fonts are not bundled. The packaged executable includes the Microsoft .NET and Windows Desktop runtime, with their licenses and notices in the runtime-notices folder. AI assistance was used for research, visual design, source implementation and tests.

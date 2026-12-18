@@ -1,0 +1,23 @@
+name: Compass Gain native smoke
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet run --project tests/ModelChecks.csproj
+      - run: dotnet publish src/CompassGain.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o portable
+      - shell: pwsh
+        run: tests/windows-smoke.ps1 -Exe portable/CompassGain.exe -Output windows-qa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compass-gain-native-smoke
+          path: |
+            windows-qa/
+            portable/CompassGain.exe
