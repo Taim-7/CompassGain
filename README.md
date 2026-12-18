@@ -1,26 +1,37 @@
-# Compass Gain
+# Compass Gain — Signal Yard (0.4.1)
 
-An offline aim trainer and directional sensitivity experiment. It is not a driver and does not change your mouse DPI, Windows settings or game input.
+Compass Gain is an offline aim trainer and directional mouse calibration lab. Signal Yard adds a small, playable first-person target game. The guided lab from 0.3 remains available and separate.
 
 ## Open it
 
-Extract the ZIP and open `app/index.html` in a recent desktop browser with a mouse. On Windows, **Start Compass Gain.cmd** opens the same local file in your default browser. No setup, internet, account, permissions beyond the browser's ordinary pointer lock, or server are needed. Source checkouts work the same way.
+1. Extract the whole ZIP. Don't open individual files directly from the compressed archive.
+2. Open `app/index.html` in desktop Chrome or Edge. Pick **3D Arena**. On Windows, you can also open **Start Compass Gain.cmd** or **Start Signal Yard.cmd**. These shortcuts open the app in your default browser; no installer or download is needed.
+3. Choose **Play 60 seconds**. Capture the mouse for free look. Where capture isn't available, **Play without capture** still lets you play with drag look.
 
-- **Practice:** Flick to stationary targets or smoothly track a moving target in a 30-second round. Choose Neutral or a saved profile and one of three difficulties. Use **Repeat same pattern** to reuse the geometry, not as a substitute for a blind test.
-- **Calibrate:** Recenter at the cross and press Space to show each target. Click once, even if you miss. Use the four warm-ups to check Base scale. The app fits a conservative profile from 48 shots and then gives both profiles the same 16 scored targets, without identifying the active one. Look at error and time together.
-- **Profile:** Save, review, import, export or reset the gains. Practice history is local to the browser. If local storage is unavailable, export the profile to keep it. File-based storage can be location-dependent; export before moving the app. Draft or aborted attempts are never added to history.
-- **Pause:** Press Escape or use Pause. Focus loss, lock loss and leaving the canvas in Window pointer mode also pause. If range size or zoom changes, restore it before continuing. Keep the same mouse, physical DPI, operating-system settings and screen setup for comparable results.
+This is a mouse-and-keyboard game. The narrower layout is for smaller desktop windows, not touchscreen support.
 
-The browser requests unadjusted movement in **Raw lock** mode. If the browser declines, you can start a *new* session in **Window pointer** mode. This fallback uses CSS pointer units and may include system acceleration. While practising in Window pointer mode, hold Space and reposition the desktop cursor inside the range without moving the aim point. In browser practice, cross-input or older native profile imports reuse only the directional shape as an explicitly marked experiment; recalibrate to get a measured profile in the new setup. The game's sensitivity and the browser Base scale are not interchangeable.
+| Control | Action |
+|---|---|
+| WASD or arrow keys | Move in Free Roam |
+| Mouse | Look around when captured |
+| Drag on the scene | Look around when not captured |
+| Left click | Tag a signal; drag-release does not shoot |
+| Escape | Pause and release the mouse |
 
-**Native v0.1** is preserved separately in `native/`: the original Windows-only calibration baseline (not the redesigned training UI). The portable bundle contains the old native executable; in the source repository, build it with `native/Build.cmd` on Windows with .NET Framework 4.8. Run `native/Build.cmd test` to run its 38 checks. The binary is unsigned and not required for browser practice.
+Score with different signal types and build a streak. Free Roam never supplies calibration evidence. Nothing is sent over the network. You can choose to save a best score locally.
 
-## Interoperability
+## Measure here
 
-You can train alongside Aimlabs using the same hardware DPI and match your game sensitivity using Aimlabs' own PC settings. Compass Gain cannot import Aimlabs data, write a profile to Aimlabs, or apply the browser profile to a game. See [Compatibility](docs/COMPATIBILITY.md) for the supported manual paths and evidence.
+**Measure flicks** opens four balanced blocks of fixed-position pop-ups inside the same yard. The browser must accept unadjusted mouse capture, and the input check must pass. Neutral hits with a clear first sweep may count; movement-key presses, misses, timeouts, changed viewport and ambiguous traces do not fit the map. A fitted map is a proposal, not improvement.
 
-## Verification and source
+**Start blind comparison** compares the same 24 positions with the neutral and frozen proposed settings. Unscored settling shots are separate. Miss clicks are recorded; timeouts count as 2.5 seconds, and the time continues through a recoverable miss. To select a map for Free Roam, two promising comparisons with different randomisations at least ten minutes apart are required. Repeating another day is better. You still choose whether to use it, and it only applies when unadjusted capture and the measured display/turn setup match. A negative later comparison withdraws the selected map. You can reset it from **Results and reset**.
 
-[Design](docs/DESIGN.md) explains the interface, [Verification](docs/VERIFICATION.md) records what ran, and [Compatibility](docs/COMPATIBILITY.md) lists research sources and limitations. Start with `node --test tests/engine.test.js` for the new engine if you have Node.js. The browser smoke tests use Python Playwright and a desktop Chromium executable from the `CHROMIUM` environment variable; they are not needed to use the app.
+Arena and guided results do not mix. If a guided measurement lacks coverage, it can offer one bounded retry of previously unreadable shots while keeping the readable results. Maps aren't imported into Windows, a mouse, Aimlabs or any other game. See [arena method](docs/SIGNAL-YARD.md), [guided calibration](docs/GUIDED-CALIBRATION.md) and [external compatibility](docs/COMPATIBILITY.md). The optional archived Windows source is not the arena launch path.
 
-AI assisted with research, interface design, code, and tests. Compass Gain is independent and is not an Aimlabs, Corsair, Razer, Custom Curve or Raw Accel product. See [Notices](NOTICE.md).
+## Verify from source
+
+- `node --test tests/core.test.js tests/yard.test.js tests/retry.test.js`
+- Install Playwright for Python and point `CHROMIUM` at a local Chromium executable. Run `python tests/browser.py` for guided calibration, then `python tests/yard_browser.py` for the arena and `python tests/retry_browser.py` for recovery from a saved five-round result. These scripts start from local files with the browser network offline.
+- The Chromium mouse-drag and keyboard tests send browser events. The tests exercising unadjusted input beyond capture denial imitate an accepted transport and replay a deliberate synthetic path; they do **not** verify a physical mouse, Windows capture or individual benefit.
+
+AI assisted the research, visual design, implementation and tests. Compass Gain and Signal Yard are independent projects and are not Corsair or Aimlabs products. [Notices](NOTICE.md).

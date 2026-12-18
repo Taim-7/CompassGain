@@ -4,55 +4,29 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' data: file:; base-uri 'none'; form-action 'none'; connect-src 'none'">
-<title>Compass Gain | Aim Studio</title>
-<link rel="stylesheet" href="ui.css">
-<script defer src="engine.js"></script><script defer src="studio.js"></script>
+<title>Compass Gain — Direction Lab</title><link rel="stylesheet" href="theme.css">
+<script defer src="core.js"></script><script defer src="lab.js"></script>
 </head>
 <body>
-<header class="top">
-  <div class="brand">
-    <svg aria-hidden="true" viewBox="0 0 36 36" width="37" height="37"><rect width="36" height="36" rx="10" fill="#173331"/><circle cx="18" cy="18" r="9" fill="none" stroke="#a2e9d4" stroke-width="1.4"/><path d="M18 6v7m0 10v7M6 18h7m10 0h7" stroke="#a2e9d4" stroke-width="1.4"/><circle cx="18" cy="18" r="2.4" fill="#ffd498"/></svg>
-    <div>Compass Gain<span>AIM STUDIO</span></div>
-  </div>
-  <nav aria-label="Main">
-    <button type="button" data-nav="practice" aria-current="page">Practice</button>
-    <button type="button" data-nav="calibrate">Calibrate</button>
-    <button type="button" data-nav="profile">Profile</button>
-  </nav>
-  <span class="offline"><i></i> Offline studio</span>
+<header>
+  <a href="index.html" class="brand" aria-label="Compass Gain home">
+    <svg width="35" height="35" viewBox="0 0 35 35" aria-hidden="true"><rect width="35" height="35" rx="8" fill="#292636"/><circle cx="17.5" cy="17.5" r="11" stroke="#79738c" fill="none"/><path d="M17.5 7v5m0 11v5M7 17.5h5m11 0h5" stroke="#ead6aa"/><circle cx="17.5" cy="17.5" r="2" fill="#eebf75"/></svg>
+    <span>Compass Gain</span>
+  </a>
+  <nav aria-label="Main"><button id="nav-home">Calibration</button><button id="nav-practice">Practice</button><a id="nav-yard" class="arena-link" href="signal-yard.html">3D Arena</a><button id="nav-data">Results</button></nav>
 </header>
 <main>
-  <section id="setup">
-    <div class="hero"><div class="eyebrow" id="eyebrow">THE PRACTICE RANGE</div>
-    <h1 id="page-title">Build steadier aim.</h1>
-    <p id="intro">Flick to a fixed point, or follow a moving target. Train with neutral gain or the directional profile you’ve measured.</p></div>
-    <div class="layout">
-      <div class="card range-card">
-        <div class="card-head"><strong id="range-title">Flick practice</strong><span id="range-tag">PREVIEW</span></div>
-        <div class="stage-wrap"><canvas id="preview" width="780" height="448" role="img" aria-label="Illustrated preview of the flick range"></canvas><div class="stage-index"><span>COURSE / <b id="course-no">01</b></span><span id="stage-note">FIXED TARGETS</span></div></div>
-        <div class="range-note" id="range-note">Click each target as quickly as you can without sacrificing accuracy.</div>
-      </div>
-      <aside class="card controls" id="controls"></aside>
-    </div>
-    <section id="history" aria-labelledby="history-title" class="below"><div class="section-title"><div class="eyebrow">YOUR SESSIONS</div><h2 id="history-title">Recent attempts</h2></div><div id="history-list"></div></section>
-    <div id="feedback" role="status" aria-live="polite"></div>
+  <section id="page" aria-live="off"></section>
+  <section id="work" aria-label="Aiming range" hidden>
+    <div class="session-top"><div><div id="work-step" class="kicker">MEASURE</div><h1 id="work-title">Baseline</h1></div><div class="ctl"><span id="work-source"></span><b id="counter"></b><button id="pause" class="quiet">Pause</button></div></div>
+    <div class="meter" aria-hidden="true"><div id="meter"></div></div>
+    <div class="stage"><canvas id="arena" tabindex="0" aria-label="Local aiming range. Escape releases the mouse."></canvas>
+       <div id="stage-card" class="stage-card" hidden><div class="stage-inner"><div id="op-kicker" class="kicker"></div><h2 id="op-title"></h2><p id="op-info"></p><div class="actions"><button id="op-main" class="primary" hidden></button><button id="op-alt" class="quiet" hidden></button></div></div></div>
+       <span id="stage-cue" class="cue" hidden></span>
+    </div><p id="help" class="fine"></p>
   </section>
-  <section id="profile-page" hidden></section>
-  <section id="session" class="session" hidden aria-label="Aim session">
-    <div class="session-head"><div><div id="session-eyebrow" class="eyebrow">PRACTICE</div><h1 id="session-title">Flick practice</h1></div><div class="hud"><span class="pill" id="session-input">Input</span><strong id="clock" aria-label="Session progress"></strong><button type="button" id="pause" class="quiet">Pause</button></div></div>
-    <div class="progress" aria-hidden="true"><div id="progress-fill"></div></div>
-    <div class="arena-wrap"><canvas id="arena" tabindex="0" role="img" aria-label="Aim exercise surface, press Escape to pause"></canvas>
-      <div class="overlay" id="overlay" hidden>
-        <div><div id="over-kicker" class="eyebrow"></div><h2 id="over-title"></h2><p id="over-msg"></p>
-        <button type="button" id="overlay-main" class="primary" hidden></button><button type="button" id="overlay-alt" class="quiet" hidden>End session</button></div>
-      </div>
-      <div id="cue" class="cue" hidden></div>
-    </div>
-    <div id="session-footer">Esc pauses and releases the pointer.</div>
-    <div id="session-status" class="sr-only" aria-live="polite"></div>
-  </section>
-  <section id="results" hidden class="results"></section>
+  <p id="status" role="status" aria-live="polite"></p>
 </main>
-<footer><span>PRIVATE BY DESIGN · no account, no uploads</span><a href="../docs/COMPATIBILITY.md" target="_blank" rel="noopener">Compatibility notes ↗</a></footer>
+<footer><a href="../docs/COMPATIBILITY.md" target="_blank" rel="noopener">Input and compatibility</a></footer>
 </body>
 </html>
