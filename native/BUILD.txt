@@ -1,0 +1,6 @@
+On Windows, from the extracted Source folder, run Build.cmd. It uses the
+Windows .NET Framework compiler and inbox assemblies, with no NuGet packages.
+This project targets .NET Framework on Windows. It was built and its regression
+suite run using Mono/mcs with the equivalent framework assemblies on Linux.
+Run CompassGain.exe normally for the GUI. To run the same checks as a console
+program, run Build.cmd test. No administrator rights are required.
